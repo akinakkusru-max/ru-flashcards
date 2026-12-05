@@ -16,10 +16,12 @@ export interface Question {
 /**
  * Normalise an answer so small differences do not count as mistakes:
  * stress marks, ё/е, extra spaces, capital letters (with Turkish I/İ rules).
+ * Hints in parentheses ("ay (takvim)") help the learner but are never required.
  * NFD splits й and ё, so only the stress accents are removed before NFC.
  */
 export function normalize(s: string): string {
   return s
+    .replace(/\([^)]*\)/g, '')
     .normalize('NFD')
     .replace(/[̀́]/g, '')
     .normalize('NFC')

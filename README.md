@@ -28,7 +28,8 @@ Boxes 1-5: 25 | 5 | 0 | 0 | 0
 - **Forgiving answers.** Stress marks, ё/е, capital letters (with Turkish İ/ı rules), punctuation and extra spaces do not count as mistakes. `вода` and `вода́` are both right.
 - **Several accepted meanings.** `друг` accepts both *arkadaş* and *dost*.
 - **Leitner boxes.** A right answer moves a card up a box and waits longer before asking again (box 2: 1 day, 3: 3 days, 4: 7 days, 5: 14 days). A wrong answer sends it back to box 1. Progress is saved in `~/.ru-flashcards/progress.json`.
-- **30 A1 words** with stress marks, checked by a language reviewer. Bring your own deck with `--deck`.
+- **Hints that are never required.** A prompt like *ay (takvim)* tells you which "ay" is meant (month, not moon); answering just *ay* is still right.
+- **100 A1 words** (family, food, home, places, time, adjectives, verbs, colours) with stress marks, checked by two independent language reviewers. Bring your own deck with `--deck`.
 
 ## Run
 
@@ -44,13 +45,13 @@ A deck is a JSON list:
 [{ "ru": "вода́", "tr": ["su"] }]
 ```
 
-The first Turkish meaning is the one shown in the Turkish → Russian direction, so it should point to one word only.
+The first Turkish meaning is the one shown in the Turkish → Russian direction, so it should point to one word only. Add a hint in parentheses when it could fit two words: `"ay (takvim)"`.
 
 ## Develop
 
 ```bash
 npm install
-npm test          # 17 tests
+npm test          # 18 tests
 npm start
 ```
 

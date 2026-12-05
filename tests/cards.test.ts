@@ -13,6 +13,13 @@ describe('normalize', () => {
     expect(normalize('Teşekkür  ederim.')).toBe('teşekkür ederim');
   });
 
+  it('ignores hints in parentheses, so "ay" answers "ay (takvim)"', () => {
+    expect(normalize('ay (takvim)')).toBe('ay');
+    const q = buildQuestions([card('ме́сяц')])[0]!;
+    expect(isCorrect(q, 'ay')).toBe(true);
+    expect(isCorrect(q, 'Ay (takvim)')).toBe(true);
+  });
+
   it('keeps й intact (a careless stress strip turns it into и)', () => {
     expect(normalize('чай')).toBe('чай');
   });

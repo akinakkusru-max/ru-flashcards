@@ -1,0 +1,51 @@
+/** One card: a Russian word (stress marked with U+0301) and its accepted Turkish meanings. */
+export interface Card {
+  ru: string;
+  tr: string[];
+}
+
+export type Direction = 'ru-tr' | 'tr-ru';
+
+export interface Question {
+  card: Card;
+  direction: Direction;
+  /** What the learner sees. */
+  prompt: string;
+}
+
+/**
+ * Normalise an answer so small differences do not count as mistakes:
+ * stress marks, ё/е, extra spaces, capital letters (with Turkish I/İ rules).
+ * NFD splits й and ё, so only the stress accents are removed before NFC.
+ */
+export function normalize(s: string): string {
+  return s
+    .normalize('NFD')
+    .replace(/[̀́]/g, '')
+    .normalize('NFC')
+    .toLocaleLowerCase('tr')
+    .replace(/ё/g, 'е')
+    .replace(/[.!?,]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** The answer the program expects, shown after a wrong answer. */
+export function expected(q: Question): string {
+  return q.direction === 'ru-tr' ? q.card.tr.join(' / ') : q.card.ru;
+}
+
+export function isCorrect(q: Question, answer: string): boolean {
+  const given = normalize(answer);
+  if (given === '') return false;
+  if (q.direction === 'ru-tr') return q.card.tr.some((t) => normalize(t) === given);
+  return normalize(q.card.ru) === given;
+}
+
+/** Build questions, alternating direction: first Russian → Turkish, then Turkish → Russian. */
+export function buildQuestions(cards: Card[]): Question[] {
+  return cards.map((card, i) => {
+    const direction: Direction = i % 2 === 0 ? 'ru-tr' : 'tr-ru';
+    return { card, direction, prompt: direction === 'ru-tr' ? card.ru : card.tr[0]! };
+  });
+}

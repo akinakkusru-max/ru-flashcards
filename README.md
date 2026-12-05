@@ -30,6 +30,15 @@ Boxes 1-5: 25 | 5 | 0 | 0 | 0
 - **Leitner boxes.** A right answer moves a card up a box and waits longer before asking again (box 2: 1 day, 3: 3 days, 4: 7 days, 5: 14 days). A wrong answer sends it back to box 1. Progress is saved in `~/.ru-flashcards/progress.json`.
 - **Hints that are never required.** A prompt like *ay (takvim)* tells you which "ay" is meant (month, not moon); answering just *ay* is still right.
 - **100 A1 words** (family, food, home, places, time, adjectives, verbs, colours) with stress marks, checked by two independent language reviewers. Bring your own deck with `--deck`.
+- **Your hardest words.** Every answer is counted. After each session, and with `--stats`, you see how many words you have studied, your success rate and the five words you miss most:
+
+```
+Studied: 6/100 words, 6 answers, 50% right
+Hardest words:
+  1. кни́га = kitap  (1 wrong, 0 right)
+  2. стол = masa  (1 wrong, 0 right)
+  3. маши́на = araba  (1 wrong, 0 right)
+```
 
 ## Run
 
@@ -37,7 +46,7 @@ Boxes 1-5: 25 | 5 | 0 | 0 | 0
 npx github:akinakkusru-max/ru-flashcards
 ```
 
-Options: `--size 20` (cards per session), `--deck my.json`, `--reset` (forget progress), `--help`.
+Options: `--size 20` (cards per session), `--stats` (progress and hardest words), `--deck my.json`, `--reset` (forget progress), `--help`.
 
 A deck is a JSON list:
 
@@ -51,7 +60,7 @@ The first Turkish meaning is the one shown in the Turkish → Russian direction,
 
 ```bash
 npm install
-npm test          # 18 tests
+npm test          # 25 tests
 npm start
 ```
 

@@ -13,6 +13,9 @@ export interface CardState {
   box: number;
   /** When the card is due again (ms since epoch). */
   due: number;
+  /** All-time answer counts. Optional so progress files from older versions still load. */
+  right?: number;
+  wrong?: number;
 }
 
 /** Progress per card, keyed by the Russian word. */
@@ -34,8 +37,17 @@ export function dueCards(cards: Card[], progress: Progress, now: number, limit: 
 
 /** Return new progress after one answer; the input object is not changed. */
 export function record(progress: Progress, card: Card, correct: boolean, now: number): Progress {
-  const box = correct ? Math.min(stateOf(progress, card).box + 1, MAX_BOX) : 1;
-  return { ...progress, [card.ru]: { box, due: now + INTERVAL_DAYS[box]! * DAY } };
+  const prev = stateOf(progress, card);
+  const box = correct ? Math.min(prev.box + 1, MAX_BOX) : 1;
+  return {
+    ...progress,
+    [card.ru]: {
+      box,
+      due: now + INTERVAL_DAYS[box]! * DAY,
+      right: (prev.right ?? 0) + (correct ? 1 : 0),
+      wrong: (prev.wrong ?? 0) + (correct ? 0 : 1),
+    },
+  };
 }
 
 /** How many cards sit in each box, for the summary. */

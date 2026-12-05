@@ -5,6 +5,7 @@ import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
 import { buildQuestions, expected, isCorrect, type Card } from './cards.js';
 import { boxCounts, dueCards, record, type Progress } from './leitner.js';
+import { formatStats } from './stats.js';
 
 const argv = process.argv.slice(2);
 const value = (name: string) => {
@@ -19,6 +20,7 @@ if (argv.includes('--help')) {
   ru-flashcards --size 20       study up to 20
   ru-flashcards --deck my.json  use your own deck ([{"ru": "...", "tr": ["..."]}])
   ru-flashcards --reset         forget all progress
+  ru-flashcards --stats         show your progress and hardest words
 
 Answers ignore stress marks, ё/е and capital letters. Type q to stop.`);
   process.exit(0);
@@ -38,6 +40,12 @@ const save = () => {
   mkdirSync(dirname(progressPath), { recursive: true });
   writeFileSync(progressPath, JSON.stringify(progress, null, 2) + '\n');
 };
+
+if (argv.includes('--stats')) {
+  for (const line of formatStats(deck, progress)) console.log(line);
+  console.log(`Boxes 1-5: ${boxCounts(deck, progress).join(' | ')}`);
+  process.exit(0);
+}
 
 const now = Date.now();
 const questions = buildQuestions(dueCards(deck, progress, now, size));
@@ -86,3 +94,5 @@ rl.close();
 
 console.log(`\nScore: ${right}/${asked}`);
 console.log(`Boxes 1-5: ${boxCounts(deck, progress).join(' | ')}`);
+console.log('');
+for (const line of formatStats(deck, progress)) console.log(line);

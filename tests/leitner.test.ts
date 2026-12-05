@@ -9,13 +9,13 @@ const t0 = Date.UTC(2026, 0, 1);
 describe('record', () => {
   it('moves a card up one box and delays it on a right answer', () => {
     const p = record({}, cards[0]!, true, t0);
-    expect(p['дом']).toEqual({ box: 2, due: t0 + 1 * DAY });
+    expect(p['дом']).toEqual({ box: 2, due: t0 + 1 * DAY, right: 1, wrong: 0 });
   });
 
   it('sends a card back to box 1 on a wrong answer, due again today', () => {
     let p: Progress = { 'дом': { box: 4, due: t0 } };
     p = record(p, cards[0]!, false, t0);
-    expect(p['дом']).toEqual({ box: 1, due: t0 });
+    expect(p['дом']).toEqual({ box: 1, due: t0, right: 0, wrong: 1 });
   });
 
   it('never goes above box 5', () => {

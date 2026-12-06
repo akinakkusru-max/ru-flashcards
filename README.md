@@ -13,7 +13,7 @@
 - **Several accepted meanings.** `друг` accepts both *arkadaş* and *dost*.
 - **Leitner boxes.** A right answer moves a card up a box and waits longer before asking again (box 2: 1 day, 3: 3 days, 4: 7 days, 5: 14 days). A wrong answer sends it back to box 1. Progress is saved in `~/.ru-flashcards/progress.json`.
 - **Hints that are never required.** A prompt like *ay (takvim)* tells you which "ay" is meant (month, not moon); answering just *ay* is still right.
-- **Two decks, 100 words each.** A1 (family, food, home, places, time, adjectives, verbs, colours) and A2 (body, clothes, weather, travel, city, study, hobbies, common verbs) with `--level a2`. Every word has its stress mark, and each deck was checked by two independent language reviewers. Bring your own deck with `--deck`.
+- **Three decks, 100 words each.** A1 (family, food, home, places, time, adjectives, verbs, colours), A2 (body, clothes, weather, travel, city, study, hobbies, common verbs) with `--level a2`, and B1 (work, feelings, society, nature, technology, ideas, linking words, verbs with their perfective partners) with `--level b1`. Every word has its stress mark, and each deck was checked by two independent language reviewers. Bring your own deck with `--deck`.
 - **More than one right Russian answer.** In Turkish → Russian, *doktor* accepts both `врач` and `до́ктор`, and *satın almak* accepts both aspects, `покупа́ть` and `купи́ть`.
 - **Hear the words.** With `--voice` (macOS), each Russian word is said out loud by the built-in Russian voice: before you answer in Russian → Turkish, after you answer in Turkish → Russian.
 - **Your hardest words.** Every answer is counted. After each session, and with `--stats`, you see how many words you have studied, your success rate and the five words you miss most:
@@ -32,7 +32,7 @@ Hardest words:
 npx ru-flashcards
 ```
 
-Options: `--level a2` (A2 deck; default A1), `--size 20` (cards per session), `--voice` (say words out loud, macOS), `--stats` (progress and hardest words), `--deck my.json`, `--reset` (forget progress), `--help`.
+Options: `--level a2` or `--level b1` (deck level; default A1), `--size 20` (cards per session), `--voice` (say words out loud, macOS), `--stats` (progress and hardest words), `--deck my.json`, `--reset` (forget progress), `--help`.
 
 A deck is a JSON list:
 
@@ -62,4 +62,4 @@ MIT
 
 ### Türkçe özet
 
-Terminalde çalışan Rusça kelime kartı programı. Sorular sırayla Rusça → Türkçe ve Türkçe → Rusça gelir. Vurgu işareti, ё/е ve büyük-küçük harf farkı hata sayılmaz. Bildiğin kelimeler üst kutulara geçer ve daha seyrek sorulur (Leitner yöntemi); bilemediğin kelime başa döner. `--voice` ile Mac Rusça kelimeleri sesli okur. A1 ve A2 olmak üzere iki deste var; A2 için `--level a2`.
+Terminalde çalışan Rusça kelime kartı programı. Sorular sırayla Rusça → Türkçe ve Türkçe → Rusça gelir. Vurgu işareti, ё/е ve büyük-küçük harf farkı hata sayılmaz. Bildiğin kelimeler üst kutulara geçer ve daha seyrek sorulur (Leitner yöntemi); bilemediğin kelime başa döner. `--voice` ile Mac Rusça kelimeleri sesli okur. A1, A2 ve B1 olmak üzere üç deste var; `--level a2` ya da `--level b1` ile seçilir.

@@ -69,6 +69,7 @@ describe('buildQuestions', () => {
 const decks: Record<string, Card[]> = {
   a1: deck,
   a2: JSON.parse(readFileSync('data/a2.json', 'utf8')),
+  b1: JSON.parse(readFileSync('data/b1.json', 'utf8')),
 };
 
 describe.each(Object.entries(decks))('deck %s', (_, cards) => {
@@ -95,15 +96,17 @@ describe.each(Object.entries(decks))('deck %s', (_, cards) => {
   });
 });
 
-describe('decks together', () => {
+const pairs = Object.keys(decks).flatMap((a, i) => Object.keys(decks).slice(i + 1).map((b) => [a, b] as const));
+
+describe.each(pairs)('decks %s and %s together', (a, b) => {
   it('share no words, so progress from one level never mixes with another', () => {
     const all = (d: Card[]) => d.flatMap((c) => [c.ru, ...(c.alt ?? [])]).map(normalize);
-    const a1 = new Set(all(decks.a1!));
-    expect(all(decks.a2!).filter((w) => a1.has(w))).toEqual([]);
+    const first = new Set(all(decks[a]!));
+    expect(all(decks[b]!).filter((w) => first.has(w))).toEqual([]);
   });
 
-  it('use different Turkish prompts across levels', () => {
-    const a1 = new Set(decks.a1!.map((c) => normalize(c.tr[0]!)));
-    expect(decks.a2!.filter((c) => a1.has(normalize(c.tr[0]!))).map((c) => c.tr[0])).toEqual([]);
+  it('use different Turkish prompts', () => {
+    const first = new Set(decks[a]!.map((c) => normalize(c.tr[0]!)));
+    expect(decks[b]!.filter((c) => first.has(normalize(c.tr[0]!))).map((c) => c.tr[0])).toEqual([]);
   });
 });

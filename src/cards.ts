@@ -2,6 +2,8 @@
 export interface Card {
   ru: string;
   tr: string[];
+  /** Other Russian words that are also right in Turkish → Russian (a synonym, the perfective partner). */
+  alt?: string[];
 }
 
 export type Direction = 'ru-tr' | 'tr-ru';
@@ -34,14 +36,14 @@ export function normalize(s: string): string {
 
 /** The answer the program expects, shown after a wrong answer. */
 export function expected(q: Question): string {
-  return q.direction === 'ru-tr' ? q.card.tr.join(' / ') : q.card.ru;
+  return q.direction === 'ru-tr' ? q.card.tr.join(' / ') : [q.card.ru, ...(q.card.alt ?? [])].join(' / ');
 }
 
 export function isCorrect(q: Question, answer: string): boolean {
   const given = normalize(answer);
   if (given === '') return false;
   if (q.direction === 'ru-tr') return q.card.tr.some((t) => normalize(t) === given);
-  return normalize(q.card.ru) === given;
+  return [q.card.ru, ...(q.card.alt ?? [])].some((w) => normalize(w) === given);
 }
 
 /** Build questions, alternating direction: first Russian → Turkish, then Turkish → Russian. */

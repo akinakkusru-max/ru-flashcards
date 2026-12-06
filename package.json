@@ -1,6 +1,6 @@
 {
   "name": "ru-flashcards",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Russian flashcards in the terminal: both directions, stress-insensitive answers, Leitner boxes so known words come back less often.",
   "type": "module",
   "license": "MIT",

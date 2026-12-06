@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { buildQuestions, isCorrect, normalize, type Card } from '../src/cards.js';
+import { buildQuestions, expected, isCorrect, normalize, type Card } from '../src/cards.js';
 
 const deck: Card[] = JSON.parse(readFileSync('data/a1.json', 'utf8'));
 const card = (ru: string) => deck.find((c) => c.ru === ru)!;
@@ -47,6 +47,14 @@ describe('isCorrect', () => {
     expect(isCorrect(trRu!, 'водка')).toBe(false);
   });
 
+  it('also accepts a listed synonym or aspect partner in the TR → RU direction', () => {
+    const q = buildQuestions([{ ru: 'покупа́ть', tr: ['satın almak'], alt: ['купи́ть'] }, { ru: 'покупа́ть', tr: ['satın almak'], alt: ['купи́ть'] }])[1]!;
+    expect(isCorrect(q, 'покупать')).toBe(true);
+    expect(isCorrect(q, 'купить')).toBe(true);
+    expect(isCorrect(q, 'продать')).toBe(false);
+    expect(expected(q)).toBe('покупа́ть / купи́ть');
+  });
+
   it('never accepts an empty answer', () => {
     expect(isCorrect(ruTr!, '   ')).toBe(false);
   });
@@ -58,19 +66,44 @@ describe('buildQuestions', () => {
   });
 });
 
-describe('deck', () => {
-  it('has unique words and at least one meaning each', () => {
-    expect(new Set(deck.map((c) => c.ru)).size).toBe(deck.length);
-    for (const c of deck) expect(c.tr.length).toBeGreaterThan(0);
+const decks: Record<string, Card[]> = {
+  a1: deck,
+  a2: JSON.parse(readFileSync('data/a2.json', 'utf8')),
+};
+
+describe.each(Object.entries(decks))('deck %s', (_, cards) => {
+  it('has 100 unique words and at least one meaning each', () => {
+    expect(cards).toHaveLength(100);
+    expect(new Set(cards.map((c) => c.ru)).size).toBe(cards.length);
+    for (const c of cards) expect(c.tr.length).toBeGreaterThan(0);
   });
 
-  it('marks stress on every word with more than one vowel', () => {
-    const missing = deck.filter((c) => (c.ru.match(VOWELS) ?? []).length > 1 && !/[́ё]/.test(c.ru));
-    expect(missing.map((c) => c.ru)).toEqual([]);
+  const words = cards.flatMap((c) => [c.ru, ...(c.alt ?? [])]);
+
+  it('marks stress on every word with more than one vowel, alternatives included', () => {
+    const missing = words.filter((w) => (w.match(VOWELS) ?? []).length > 1 && !/[́ё]/.test(w));
+    expect(missing).toEqual([]);
+  });
+
+  it('marks at most one stressed vowel per word', () => {
+    expect(words.filter((w) => (w.match(/[́ё]/g) ?? []).length > 1)).toEqual([]);
   });
 
   it('has a Turkish prompt that points to exactly one card', () => {
-    const prompts = deck.map((c) => normalize(c.tr[0]!));
+    const prompts = cards.map((c) => normalize(c.tr[0]!));
     expect(new Set(prompts).size).toBe(prompts.length);
+  });
+});
+
+describe('decks together', () => {
+  it('share no words, so progress from one level never mixes with another', () => {
+    const all = (d: Card[]) => d.flatMap((c) => [c.ru, ...(c.alt ?? [])]).map(normalize);
+    const a1 = new Set(all(decks.a1!));
+    expect(all(decks.a2!).filter((w) => a1.has(w))).toEqual([]);
+  });
+
+  it('use different Turkish prompts across levels', () => {
+    const a1 = new Set(decks.a1!.map((c) => normalize(c.tr[0]!)));
+    expect(decks.a2!.filter((c) => a1.has(normalize(c.tr[0]!))).map((c) => c.tr[0])).toEqual([]);
   });
 });

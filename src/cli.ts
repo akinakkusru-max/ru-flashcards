@@ -19,6 +19,7 @@ if (argv.includes('--help')) {
 
   ru-flashcards                 study up to 10 due cards
   ru-flashcards --size 20       study up to 20
+  ru-flashcards --level a2      study the A2 deck (default: a1)
   ru-flashcards --deck my.json  use your own deck ([{"ru": "...", "tr": ["..."]}])
   ru-flashcards --reset         forget all progress
   ru-flashcards --stats         show your progress and hardest words
@@ -29,7 +30,13 @@ Answers ignore stress marks, ё/е and capital letters. Type q to stop.`);
 }
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const deckPath = value('deck') ?? join(root, 'data', 'a1.json');
+const LEVELS = ['a1', 'a2'];
+const level = (value('level') ?? 'a1').toLowerCase();
+if (!LEVELS.includes(level)) {
+  console.error(`Unknown level "${level}". Choose one of: ${LEVELS.join(', ')}.`);
+  process.exit(1);
+}
+const deckPath = value('deck') ?? join(root, 'data', `${level}.json`);
 const progressPath = value('progress') ?? join(homedir(), '.ru-flashcards', 'progress.json');
 const size = Number(value('size') ?? 10);
 const voice = argv.includes('--voice');

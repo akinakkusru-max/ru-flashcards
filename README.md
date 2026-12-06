@@ -4,7 +4,7 @@
 
 **Russian flashcards in the terminal, for Turkish speakers.** Questions alternate between Russian → Turkish and Turkish → Russian, and words you know come back less often.
 
-![A six-card session: five right answers, one wrong answer with the correction, then the score and the hardest word](docs/demo.gif)
+![A six-card session: five right answers, one wrong answer with the correction, then the score and the hardest word](https://raw.githubusercontent.com/akinakkusru-max/ru-flashcards/main/docs/demo.gif)
 
 ## Features
 

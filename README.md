@@ -4,25 +4,7 @@
 
 **Russian flashcards in the terminal, for Turkish speakers.** Questions alternate between Russian → Turkish and Turkish → Russian, and words you know come back less often.
 
-```
-6 cards. Type q to stop.
-
-[RU → TR] дом  > ev
-  ✓ correct
-[TR → RU] su  > вода
-  ✓ correct
-[RU → TR] кни́га  > kitap
-  ✓ correct
-[TR → RU] masa  > стол
-  ✓ correct
-[RU → TR] окно́  > penceler
-  ✗ answer: pencere
-[TR → RU] araba  > машина
-  ✓ correct
-
-Score: 5/6
-Boxes 1-5: 25 | 5 | 0 | 0 | 0
-```
+![A six-card session: five right answers, one wrong answer with the correction, then the score and the hardest word](docs/demo.gif)
 
 ## Features
 

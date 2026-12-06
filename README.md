@@ -30,6 +30,7 @@ Boxes 1-5: 25 | 5 | 0 | 0 | 0
 - **Leitner boxes.** A right answer moves a card up a box and waits longer before asking again (box 2: 1 day, 3: 3 days, 4: 7 days, 5: 14 days). A wrong answer sends it back to box 1. Progress is saved in `~/.ru-flashcards/progress.json`.
 - **Hints that are never required.** A prompt like *ay (takvim)* tells you which "ay" is meant (month, not moon); answering just *ay* is still right.
 - **100 A1 words** (family, food, home, places, time, adjectives, verbs, colours) with stress marks, checked by two independent language reviewers. Bring your own deck with `--deck`.
+- **Hear the words.** With `--voice` (macOS), each Russian word is said out loud by the built-in Russian voice: before you answer in Russian → Turkish, after you answer in Turkish → Russian.
 - **Your hardest words.** Every answer is counted. After each session, and with `--stats`, you see how many words you have studied, your success rate and the five words you miss most:
 
 ```
@@ -46,7 +47,7 @@ Hardest words:
 npx github:akinakkusru-max/ru-flashcards
 ```
 
-Options: `--size 20` (cards per session), `--stats` (progress and hardest words), `--deck my.json`, `--reset` (forget progress), `--help`.
+Options: `--size 20` (cards per session), `--voice` (say words out loud, macOS), `--stats` (progress and hardest words), `--deck my.json`, `--reset` (forget progress), `--help`.
 
 A deck is a JSON list:
 
@@ -60,7 +61,7 @@ The first Turkish meaning is the one shown in the Turkish → Russian direction,
 
 ```bash
 npm install
-npm test          # 25 tests
+npm test          # 28 tests
 npm start
 ```
 
@@ -74,4 +75,4 @@ MIT
 
 ### Türkçe özet
 
-Terminalde çalışan Rusça kelime kartı programı. Sorular sırayla Rusça → Türkçe ve Türkçe → Rusça gelir. Vurgu işareti, ё/е ve büyük-küçük harf farkı hata sayılmaz. Bildiğin kelimeler üst kutulara geçer ve daha seyrek sorulur (Leitner yöntemi); bilemediğin kelime başa döner.
+Terminalde çalışan Rusça kelime kartı programı. Sorular sırayla Rusça → Türkçe ve Türkçe → Rusça gelir. Vurgu işareti, ё/е ve büyük-küçük harf farkı hata sayılmaz. Bildiğin kelimeler üst kutulara geçer ve daha seyrek sorulur (Leitner yöntemi); bilemediğin kelime başa döner. `--voice` ile Mac Rusça kelimeleri sesli okur.

@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { buildQuestions, expected, isCorrect, type Card } from './cards.js';
 import { boxCounts, dueCards, record, type Progress } from './leitner.js';
 import { formatStats } from './stats.js';
+import { speak } from './speak.js';
 
 const argv = process.argv.slice(2);
 const value = (name: string) => {
@@ -21,6 +22,7 @@ if (argv.includes('--help')) {
   ru-flashcards --deck my.json  use your own deck ([{"ru": "...", "tr": ["..."]}])
   ru-flashcards --reset         forget all progress
   ru-flashcards --stats         show your progress and hardest words
+  ru-flashcards --voice         say each Russian word out loud (macOS)
 
 Answers ignore stress marks, ё/е and capital letters. Type q to stop.`);
   process.exit(0);
@@ -30,6 +32,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const deckPath = value('deck') ?? join(root, 'data', 'a1.json');
 const progressPath = value('progress') ?? join(homedir(), '.ru-flashcards', 'progress.json');
 const size = Number(value('size') ?? 10);
+const voice = argv.includes('--voice');
 
 const deck: Card[] = JSON.parse(readFileSync(deckPath, 'utf8'));
 let progress: Progress = !argv.includes('--reset') && existsSync(progressPath)
@@ -79,6 +82,7 @@ console.log(`${questions.length} cards. Type q to stop.\n`);
 
 for (const q of questions) {
   const label = q.direction === 'ru-tr' ? 'RU → TR' : 'TR → RU';
+  if (voice && q.direction === 'ru-tr') speak(q.card.ru); // hear it before answering
   const answer = await ask(`[${label}] ${q.prompt}  > `);
   if (answer === null) break; // input closed
   if (!process.stdin.isTTY) process.stdout.write(answer + '\n'); // echo piped answers
@@ -87,6 +91,7 @@ for (const q of questions) {
   const ok = isCorrect(q, answer);
   if (ok) right++;
   console.log(ok ? '  ✓ correct' : `  ✗ answer: ${expected(q)}`);
+  if (voice && q.direction === 'tr-ru') speak(q.card.ru); // hear the right answer
   progress = record(progress, q.card, ok, now);
   save();
 }

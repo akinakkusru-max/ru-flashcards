@@ -4,9 +4,34 @@
   "description": "Russian flashcards in the terminal: both directions, stress-insensitive answers, Leitner boxes so known words come back less often.",
   "type": "module",
   "license": "MIT",
-  "engines": { "node": ">=20" },
-  "bin": { "ru-flashcards": "bin/ru-flashcards.mjs" },
-  "files": ["bin", "src", "data", "README.md", "LICENSE"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/akinakkusru-max/ru-flashcards.git"
+  },
+  "homepage": "https://github.com/akinakkusru-max/ru-flashcards#readme",
+  "bugs": "https://github.com/akinakkusru-max/ru-flashcards/issues",
+  "keywords": [
+    "russian",
+    "flashcards",
+    "leitner",
+    "spaced-repetition",
+    "turkish",
+    "cli",
+    "vocabulary"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "ru-flashcards": "bin/ru-flashcards.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "data",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "start": "tsx src/cli.ts",
     "test": "vitest run",

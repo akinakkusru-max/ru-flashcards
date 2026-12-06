@@ -1,5 +1,7 @@
 # ru-flashcards
 
+[![npm](https://img.shields.io/npm/v/ru-flashcards)](https://www.npmjs.com/package/ru-flashcards)
+
 **Russian flashcards in the terminal, for Turkish speakers.** Questions alternate between Russian → Turkish and Turkish → Russian, and words you know come back less often.
 
 ```
@@ -45,7 +47,7 @@ Hardest words:
 ## Run
 
 ```bash
-npx github:akinakkusru-max/ru-flashcards
+npx ru-flashcards
 ```
 
 Options: `--level a2` (A2 deck; default A1), `--size 20` (cards per session), `--voice` (say words out loud, macOS), `--stats` (progress and hardest words), `--deck my.json`, `--reset` (forget progress), `--help`.

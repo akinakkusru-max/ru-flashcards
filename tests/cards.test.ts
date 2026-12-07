@@ -70,6 +70,7 @@ const decks: Record<string, Card[]> = {
   a1: deck,
   a2: JSON.parse(readFileSync('data/a2.json', 'utf8')),
   b1: JSON.parse(readFileSync('data/b1.json', 'utf8')),
+  b2: JSON.parse(readFileSync('data/b2.json', 'utf8')),
 };
 
 describe.each(Object.entries(decks))('deck %s', (_, cards) => {

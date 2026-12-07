@@ -1,6 +1,6 @@
 # ru-flashcards
 
-[![npm](https://img.shields.io/npm/v/ru-flashcards)](https://www.npmjs.com/package/ru-flashcards)
+[![CI](https://github.com/akinakkusru-max/ru-flashcards/actions/workflows/ci.yml/badge.svg)](https://github.com/akinakkusru-max/ru-flashcards/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/ru-flashcards)](https://www.npmjs.com/package/ru-flashcards)
 
 **Russian flashcards in the terminal, for Turkish speakers.** Questions alternate between Russian → Turkish and Turkish → Russian, and words you know come back less often.
 
